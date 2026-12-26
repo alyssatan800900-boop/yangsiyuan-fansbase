@@ -27,7 +27,7 @@ html,body{height:100%}
 body{
   font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;
   color:var(--ink);
-  background:linear-gradient(rgba(234,248,255,.62),rgba(255,248,240,.68)),url("https://p3-sdbk2-media.byteimg.com/tos-cn-i-xv4ileqgde/206b03c23db24659b039df89f043c5d7~tplv-xv4ileqgde-image.image") center 28% / cover fixed no-repeat;
+  background:linear-gradient(160deg,#EAF8FF 0%,#F2F9FF 48%,#FFF8F0 100%);
   min-height:100vh;-webkit-tap-highlight-color:transparent;
 }
 
@@ -45,6 +45,12 @@ body{
   padding:22px 20px 120px;flex-direction:column;
 }
 .view.active{display:flex}
+#view-home{position:relative;isolation:isolate;overflow:hidden}
+#view-home .home-video-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#24445a}
+#view-home .home-video-bg iframe{position:absolute;top:0;left:-16.67%;width:133.34%;height:100%;border:0;pointer-events:none}
+#view-home .home-video-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,48,68,.42),rgba(20,48,68,.58));}
+#view-home .home-head,#view-home #nav-grid{position:relative;z-index:1}
+@media(max-aspect-ratio:3/4){#view-home .home-video-bg iframe{left:-60%;width:220%;}}
 .view.slide-next{animation:slideInR .38s ease}
 .view.slide-prev{animation:slideInL .38s ease}
 @keyframes slideInR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
@@ -263,7 +269,7 @@ h2{font-weight:900;margin-bottom:14px;font-size:clamp(22px,5.5vw,30px)}
   </div>
 
   <!-- ===== 01 邀请函（只有养乐多，无小羊） ===== -->
-  <section class="view active" id="view-invite" data-route="invite">
+  <section class="view active" id="view-invite" data-route="invite" style='background:linear-gradient(rgba(234,248,255,.62),rgba(255,248,240,.68)),url("https://p3-sdbk2-media.byteimg.com/tos-cn-i-xv4ileqgde/206b03c23db24659b039df89f043c5d7~tplv-xv4ileqgde-image.image") center 28% / cover fixed no-repeat;'>
     <div class="invite-card">
       <div class="invite-hero">
         <svg width="30" height="46"><use href="#yogurt"/></svg>
@@ -286,6 +292,7 @@ h2{font-weight:900;margin-bottom:14px;font-size:clamp(22px,5.5vw,30px)}
 
   <!-- ===== 02 基地大厅 ===== -->
   <section class="view" id="view-home" data-route="home">
+    <div class="home-video-bg" aria-hidden="true"><iframe src="https://www.tiktok.com/player/v1/7721056818218274069?autoplay=1&muted=1&loop=1&controls=0" title="杨思远背景视频" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="home-video-shade"></div></div>
     <div class="home-head">
       <span class="quest-badge"><svg width="16" height="16"><use href="#sheep"/></svg> HOME · 基地大厅</span>
       <h1>远远的云端小站</h1>
