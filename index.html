@@ -408,8 +408,8 @@ h2{font-weight:900;margin-bottom:14px;font-size:clamp(22px,5.5vw,30px)}
 <nav class="nav-bar">
   <span class="nav-label" id="nav-label">邀请函</span>
   <div class="nav-btns">
-    <button class="nav-btn" id="nav-prev" onclick="step(-1)">← 上一页</button>
-    <button class="nav-btn" id="nav-next" onclick="step(1)">下一页 →</button>
+    <button class="nav-btn" id="nav-prev" onclick="window.step(-1)">← 上一页</button>
+    <button class="nav-btn" id="nav-next" onclick="window.step(1)">下一页 →</button>
   </div>
 </nav>
 
@@ -469,7 +469,7 @@ const messages = [
   { name:"芝士小噗🧀", date:"2026.12.26 15:20", text:"杨思远永远开心永远健康永远幸福～" },
   { name:"肥皂泡泡🐏⁹⁷⁹", date:"2026.12.26 22:24", text:"不要总是否定自己，我知道关掉直播你也时常会怀疑自己 为什么努力没有好的结果，但是你可以让这么多人为你而停留，你就应该明白你本身就是一个很优秀的人，不要对自己太苛刻，你已经做了很多了，剩下的就交给时间慢慢沉淀 你已经足够累了，不要把压力都抗在自己身上" },
   { name:"唯有痛苦是永久⁹⁷⁹", date:"2026.12.27 10:49", text:"杨思远天天开心就好，一定要注意好身体，好好保护嗓子呀，养乐多都在呢，你是一个很棒的人，不要给自己太大压力，姐妹们会一直爱你的" },
-];;;
+];
 
 // Canva 留言表（官方 embed 链接 + 分享短链）
 const CANVA_EMBED = "https://www.canva.com/design/DAHevyrXWh4/ypO_IlswDAnIz9eL0sBpSA/view?embed";
@@ -504,12 +504,14 @@ function go(route, dir){
   window.scrollTo({top:0});
   location.hash = route;
 }
+window.go = go;
 function step(dir){
   const i = ROUTES.indexOf(current);
   const next = Math.min(Math.max(i + dir, 0), ROUTES.length - 1);
   go(ROUTES[next], dir);
 }
 
+window.step = step;
 function buildDots(){
   document.getElementById("dots").innerHTML = ROUTES.map((r,i) =>
     `<button class="dot" data-route="${r}" aria-label="${LABELS[r]}" onclick="go('${r}', ${i >= ROUTES.indexOf(current) ? 1 : -1})"></button>`
